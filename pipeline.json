@@ -1,0 +1,9 @@
+[
+  {"task_id": "T1_gateway_health", "task_type": "SMOKE", "target_url": "http://test/mock/health", "depends_on": []},
+  {"task_id": "T2_auth_token", "task_type": "SECURITY", "target_url": "http://test/mock/auth", "depends_on": ["T1_gateway_health"]},
+  {"task_id": "T3_product_catalog", "task_type": "CONTRACT", "target_url": "http://test/mock/catalog", "depends_on": ["T1_gateway_health"]},
+  {"task_id": "T4_cart_session", "task_type": "CONTRACT", "target_url": "http://test/mock/auth", "depends_on": ["T2_auth_token"]},
+  {"task_id": "T5_checkout_upi", "task_type": "E2E_CRITICAL", "target_url": "http://test/mock/checkout", "depends_on": ["T3_product_catalog", "T4_cart_session"], "max_retries": 2},
+  {"task_id": "T6_order_receipt", "task_type": "E2E_CRITICAL", "target_url": "http://test/mock/notify", "depends_on": ["T5_checkout_upi"]},
+  {"task_id": "T7_audit_webhook", "task_type": "INTEGRATION", "target_url": "http://test/mock/notify", "depends_on": ["T5_checkout_upi"]}
+]
